@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card section-card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="page-title mb-2">Calendrier Annuel</h1>
+                <p class="page-subtitle mb-0">
+                    Consultation complète de l’année {{ calendrier.annee }} avec les échéances des abonnements.
+                </p>
+            </div>
+
+            <div class="d-flex gap-2">
+                <a href="{{ url_for('calendrier', annee=prev_year) }}" class="btn btn-outline-secondary">←</a>
+                <span class="btn btn-primary disabled">{{ calendrier.annee }}</span>
+                <a href="{{ url_for('calendrier', annee=next_year) }}" class="btn btn-outline-secondary">→</a>
+            </div>
+        </div>
+
+        {% for mois in calendrier.mois_data %}
+        <div class="calendar-month mb-5">
+            <h3 class="mb-3">{{ mois.nom }}</h3>
+
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle text-center">
+                    <thead class="table-light">
+                        <tr>
+                            {% for jour_nom in calendrier.jours_header %}
+                                <th>{{ jour_nom }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for semaine in mois.semaines %}
+                        <tr>
+                            {% for jour in semaine %}
+                            <td style="height: 120px; width: 14%; vertical-align: top;">
+                                {% if jour.jour != 0 %}
+                                    <div class="fw-bold mb-2">{{ jour.jour }}</div>
+
+                                    {% for ab in jour.abonnements %}
+                                        <div class="badge bg-primary d-block mb-1 text-wrap p-2">
+                                            {{ ab.nom }}<br>
+                                            {{ ab.montant }} DH
+                                        </div>
+                                    {% endfor %}
+                                {% endif %}
+                            </td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

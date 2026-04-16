@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card section-card mb-4">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h1 class="mb-2">Factures</h1>
+                <p class="text-muted fs-5 mb-0">
+                    Suivi des factures mensuelles générées à partir des abonnements actifs et contrôle de leur statut de règlement.
+                </p>
+            </div>
+            <a href="/tableau" class="btn btn-outline-primary">Retour au tableau de bord</a>
+        </div>
+    </div>
+</div>
+
+<div class="card section-card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <h3 class="mb-0">Liste des factures</h3>
+            <span class="badge bg-dark fs-6">{{ factures|length }} facture(s)</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Référence</th>
+                        <th>Abonnement</th>
+                        <th>Type</th>
+                        <th>Montant</th>
+                        <th>Date d’échéance</th>
+                        <th>État</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for f in factures %}
+                    <tr>
+                        <td><strong>{{ f.reference }}</strong></td>
+                        <td>{{ f.abonnement }}</td>
+                        <td>{{ f.type }}</td>
+                        <td>{{ f.montant }} DH</td>
+                        <td>{{ f.date_echeance }}</td>
+                        <td>
+                            {% if f.etat == "Payée" %}
+                                <span class="badge bg-success">Payée</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">En attente</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

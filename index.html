@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="alert-banner mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <div style="font-size: 22px; font-weight: bold;">
+            🔔 Rappel : Abonnements à Renouveler
+        </div>
+        <a href="/abonnements" class="btn btn-orange btn-lg">Voir les Abonnements</a>
+    </div>
+    <div class="subtitle">
+        Assurez le suivi de vos échéances et centralisez la gestion des paiements d’abonnements professionnels.
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <a href="/alertes/7jours" class="text-decoration-none">
+            <div class="card summary-card">
+                <div class="card-body">
+                    <div class="text-dark fs-4 mb-2">🗓️ Alertes 7 Jours</div>
+                    <div class="summary-number text-warning">{{ stats.alertes_7 }}</div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a href="/alertes/3jours" class="text-decoration-none">
+            <div class="card summary-card">
+                <div class="card-body">
+                    <div class="text-dark fs-4 mb-2">📅 Alertes 3 Jours</div>
+                    <div class="summary-number text-danger">{{ stats.alertes_3 }}</div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a href="/alertes/jourj" class="text-decoration-none">
+            <div class="card summary-card">
+                <div class="card-body">
+                    <div class="text-dark fs-4 mb-2">🚨 Alertes Jour J</div>
+                    <div class="summary-number" style="color:#c44;">{{ stats.alertes_jour_j }}</div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card paid-card">
+            <div class="card-body">
+                <div class="text-success fs-3 fw-bold">✅ Abonnements Payés</div>
+                <div class="summary-number text-success">{{ stats.payes }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card section-card">
+            <div class="card-body">
+                <h4>Total mensuel</h4>
+                <div class="summary-number text-primary">{{ stats.total_mensuel }} DH</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card section-card">
+            <div class="card-body">
+                <h4>Total annuel</h4>
+                <div class="summary-number text-dark">{{ stats.total_annuel }} DH</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card section-card">
+            <div class="card-body">
+                <h4>Abonnements actifs</h4>
+                <div class="summary-number text-secondary">{{ stats.actifs }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <div class="card section-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="mb-0">En Attente de Paiement</h2>
+                    <a href="/calendrier" class="btn btn-outline-primary">Voir le calendrier</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle">
+                        <thead>
+                            <tr>
+                                <th>Abonnement</th>
+                                <th>Type</th>
+                                <th>Montant</th>
+                                <th>Échéance</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for a in abonnements %}
+                            <tr>
+                                <td>{{ a.nom }}</td>
+                                <td>{{ a.type }}</td>
+                                <td>{{ a.montant }} DH</td>
+                                <td>{{ a.date }}</td>
+                                <td>
+                                    {% if a.paye %}
+                                        <span class="badge bg-success status-badge">Payé</span>
+                                    {% elif a.statut == "jourj" %}
+                                        <span class="badge bg-danger status-badge">Jour J</span>
+                                    {% elif a.statut == "demain" %}
+                                        <span class="badge bg-warning text-dark status-badge">Demain</span>
+                                    {% elif a.statut == "3jours" %}
+                                        <span class="badge bg-warning text-dark status-badge">Dans 3 jours</span>
+                                    {% elif a.statut == "7jours" %}
+                                        <span class="badge bg-info text-dark status-badge">Dans 7 jours</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary status-badge">En attente</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if not a.paye %}
+                                        <a href="/payer/{{ a.id }}" class="btn btn-primary">Payer</a>
+                                    {% else %}
+                                        <button class="btn btn-success" disabled>Payé</button>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card section-card">
+            <div class="card-body">
+                <h2 class="mb-4">Centre de Notification</h2>
+
+                <div class="notif-box">
+                    <div class="notif-title">Responsable du suivi</div>
+                    <div class="text-muted">{{ responsable_nom }}</div>
+                </div>
+
+                <div class="notif-box">
+                    <div class="notif-title">Adresse email de notification</div>
+                    <div class="text-muted">kamalelmaqhor0@gmail.com</div>
+                </div>
+
+                <div class="notif-box">
+                    <div class="notif-title">Numéro WhatsApp de notification</div>
+                    <div class="text-muted">+212708966094</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

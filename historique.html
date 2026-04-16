@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card section-card">
+    <div class="card-body">
+        <h1 class="mb-3">Historique des Paiements</h1>
+        <p class="text-muted fs-5">
+            Journal des paiements enregistrés et validés dans l’application.
+        </p>
+
+        <div class="table-responsive mt-4">
+            <table class="table table-bordered align-middle">
+                <thead>
+                    <tr>
+                        <th>Abonnement</th>
+                        <th>Type</th>
+                        <th>Montant</th>
+                        <th>Date de paiement</th>
+                        <th>Mode</th>
+                        <th>Responsable</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if historique %}
+                        {% for h in historique %}
+                        <tr>
+                            <td>{{ h.abonnement }}</td>
+                            <td>{{ h.type }}</td>
+                            <td>{{ h.montant }} DH</td>
+                            <td>{{ h.date_paiement }}</td>
+                            <td>{{ h.mode }}</td>
+                            <td>{{ h.responsable }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">
+                                Aucun paiement n’a encore été enregistré.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

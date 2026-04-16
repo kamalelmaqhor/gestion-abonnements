@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ titre_page if titre_page else "Gestion Abonnements" }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #eef2f7;
+            font-family: Arial, sans-serif;
+        }
+
+        .topbar {
+            background: linear-gradient(90deg, #0d5bd7, #2d74e7);
+            color: white;
+            padding: 16px 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .topbar h2 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .sidebar {
+            min-height: calc(100vh - 76px);
+            background: #f8f9fc;
+            border-right: 1px solid #d9dee7;
+            padding-top: 20px;
+        }
+
+        .sidebar .nav-link {
+            color: #24324a;
+            font-size: 18px;
+            padding: 14px 22px;
+            border-radius: 10px;
+            margin: 6px 12px;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background-color: #fff3dd;
+            color: #1f2f46;
+            font-weight: bold;
+        }
+
+        .content-area {
+            padding: 24px;
+        }
+
+        .alert-banner {
+            background: linear-gradient(90deg, #2c69d1, #5b8ee9);
+            color: white;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .alert-banner .subtitle {
+            background: #fff4e8;
+            color: #333;
+            border-radius: 0 0 12px 12px;
+            padding: 16px 20px;
+            margin-top: 12px;
+            font-size: 18px;
+        }
+
+        .summary-card, .paid-card, .section-card {
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+
+        .summary-card .card-body,
+        .paid-card .card-body,
+        .section-card .card-body {
+            padding: 22px;
+        }
+
+        .summary-number {
+            font-size: 44px;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .table thead th {
+            background-color: #f8f9fc;
+            font-size: 18px;
+        }
+
+        .status-badge {
+            font-size: 16px;
+            padding: 8px 14px;
+            border-radius: 10px;
+        }
+
+        .notif-box {
+            border: 1px solid #e2e6ef;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 14px;
+            background: white;
+        }
+
+        .notif-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .user-pill {
+            background: rgba(255,255,255,0.16);
+            border-radius: 14px;
+            padding: 10px 16px;
+            font-size: 18px;
+        }
+
+        .btn-orange {
+            background-color: #ef8e1b;
+            color: white;
+            border: none;
+            font-weight: bold;
+        }
+
+        .btn-orange:hover {
+            background-color: #d97d10;
+            color: white;
+        }
+
+        .calendar-table td, .calendar-table th {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .type-badge {
+            background: #e9f2ff;
+            color: #0d5bd7;
+            border-radius: 999px;
+            padding: 8px 14px;
+            display: inline-block;
+            margin: 6px;
+            font-weight: 600;
+        }
+
+        .month-card {
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+            background: white;
+        }
+
+        .month-header {
+            background: #0d5bd7;
+            color: white;
+            padding: 10px 14px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .month-card table th,
+        .month-card table td {
+            font-size: 14px;
+            text-align: center;
+            vertical-align: middle;
+            height: 42px;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar d-flex justify-content-between align-items-center">
+        <h2>🔔 Alerte de Paiement des Abonnements</h2>
+        <div class="user-pill">👤 {{ responsable_nom }}</div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 sidebar">
+                <nav class="nav flex-column">
+                    <a class="nav-link {% if active_page == 'tableau' %}active{% endif %}" href="/tableau">📊 Tableau de Bord</a>
+                    <a class="nav-link {% if active_page == 'abonnements' %}active{% endif %}" href="/abonnements">📁 Abonnements</a>
+                    <a class="nav-link {% if active_page == 'factures' %}active{% endif %}" href="/factures">📄 Factures</a>
+                    <a class="nav-link {% if active_page == 'historique' %}active{% endif %}" href="/historique">⚙️ Historique Paiements</a>
+                    <a class="nav-link {% if active_page == 'notifications' %}active{% endif %}" href="/notifications">🔔 Notifications</a>
+                    <a class="nav-link {% if active_page == 'calendrier' %}active{% endif %}" href="/calendrier">📅 Calendrier</a>
+                </nav>
+            </div>
+
+            <div class="col-md-10 content-area">
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

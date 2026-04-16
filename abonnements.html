@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card section-card mb-4">
+    <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+            <h1 class="page-title mb-2">Gestion des Abonnements</h1>
+            <p class="page-subtitle mb-0">
+                Ajout, modification, suppression et suivi des abonnements professionnels.
+            </p>
+        </div>
+
+        <a href="{{ url_for('tableau') }}" class="btn btn-outline-primary">
+            Retour au tableau de bord
+        </a>
+    </div>
+</div>
+
+<div class="card section-card mb-4">
+    <div class="card-body">
+        <h2 class="section-title mb-4">Ajouter un abonnement</h2>
+
+        <form method="POST" action="{{ url_for('abonnements') }}">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label">Nom de l’abonnement</label>
+                    <input type="text" name="nom" class="form-control" required>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Type</label>
+                    <select name="type" class="form-select" required>
+                        <option value="">Choisir un type</option>
+                        {% for item in subscription_types %}
+                            <option value="{{ item }}">{{ item }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Montant (DH)</label>
+                    <input type="number" step="0.01" name="montant" class="form-control" required>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Jour d’échéance</label>
+                    <input type="number" min="1" max="31" name="jour_echeance" class="form-control" required>
+                </div>
+
+                <div class="col-md-1">
+                    <button type="submit" class="btn btn-primary w-100">Ajouter</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card section-card mb-4">
+    <div class="card-body">
+        <h2 class="section-title mb-3">Types d’abonnements</h2>
+
+        <div class="d-flex flex-wrap gap-2">
+            {% for item in subscription_types %}
+                <span class="badge bg-primary p-2">{{ item }}</span>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="card section-card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title mb-0">Liste des abonnements</h2>
+            <span class="badge bg-dark p-2">{{ abonnements|length }} abonnement(s)</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Abonnement</th>
+                        <th>Type</th>
+                        <th>Montant</th>
+                        <th>Échéance</th>
+                        <th>État</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ab in abonnements %}
+                    <tr>
+                        <td>{{ ab.id }}</td>
+                        <td>{{ ab.nom }}</td>
+                        <td>{{ ab.type }}</td>
+                        <td>{{ ab.montant }} DH</td>
+                        <td>{{ ab.date }}</td>
+                        <td>
+                            {% if "aujourd" in ab.statut %}
+                                <span class="badge bg-danger p-2">{{ ab.statut }}</span>
+                            {% elif "demain" in ab.statut or "dans" in ab.statut %}
+                                <span class="badge bg-warning text-dark p-2">{{ ab.statut }}</span>
+                            {% elif "dépassée" in ab.statut %}
+                                <span class="badge bg-dark p-2">{{ ab.statut }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary p-2">{{ ab.statut }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <a href="#" class="btn btn-warning btn-sm">Modifier</a>
+
+                                <a href="{{ url_for('delete_abonnement', abonnement_id=ab.id) }}"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Voulez-vous vraiment supprimer cet abonnement ?');">
+                                    Supprimer
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">
+                            Aucun abonnement disponible.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

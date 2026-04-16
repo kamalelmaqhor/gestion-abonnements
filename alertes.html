@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card section-card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h1 class="mb-2">{{ titre_alerte }}</h1>
+                <p class="text-muted fs-5 mb-0">Liste des abonnements correspondant à cette alerte.</p>
+            </div>
+            <a href="/tableau" class="btn btn-outline-primary">Retour au tableau de bord</a>
+        </div>
+
+        <div class="table-responsive mt-4">
+            <table class="table table-bordered table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Abonnement</th>
+                        <th>Type</th>
+                        <th>Montant</th>
+                        <th>Échéance</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if abonnements_alerte %}
+                        {% for a in abonnements_alerte %}
+                        <tr>
+                            <td>{{ a.nom }}</td>
+                            <td>{{ a.type }}</td>
+                            <td>{{ a.montant }} DH</td>
+                            <td>{{ a.date }}</td>
+                            <td>
+                                {% if code_alerte == "7jours" %}
+                                    <span class="badge bg-info text-dark">Dans 7 jours</span>
+                                {% elif code_alerte == "3jours" %}
+                                    <span class="badge bg-warning text-dark">Dans 3 jours / Demain</span>
+                                {% elif code_alerte == "jourj" %}
+                                    <span class="badge bg-danger">Jour J</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">
+                                Aucun abonnement ne correspond à cette alerte pour le moment.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
