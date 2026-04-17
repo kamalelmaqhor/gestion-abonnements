@@ -7,8 +7,7 @@ from twilio.rest import Client
 from dotenv import load_dotenv
 
 load_dotenv()
-
-app = Flask(__name__)
+app = Flask(__name__, template_folder=".")
 app.secret_key = os.getenv("FLASK_SECRET_KEY", "secret_key")
 
 SITE_PASSWORD = os.getenv("SITE_PASSWORD", "123456789")
